@@ -1,5 +1,8 @@
 # MacLifolio
 
+
+<img width="1440" height="776" alt="banner" src="https://github.com/user-attachments/assets/0a22b1cb-c42b-46ed-a36d-79b19b9ffe69" />
+
 A portfolio that behaves like a computer. Visitors open windows, drag them around, run commands in a terminal, and switch the whole desktop between **macOS (light)** and **Ubuntu Linux (dark)** with one toggle.
 
 Built by **Kandi**, product manager and UI/UX designer in Buea, Cameroon, currently moving into blue-team security (SOC, AppSec, then cloud security and DevSecOps).
