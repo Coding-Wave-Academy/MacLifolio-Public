@@ -1,0 +1,3218 @@
+@import url("https://fonts.googleapis.com/css2?family=Georama:ital,wght@0,100..900;1,100..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Ubuntu:wght@300;400;500;700&display=swap");
+
+@import "tailwindcss";
+
+/* ============================================================
+   Theme tokens
+   macOS  = light
+   Linux  = dark (Ubuntu)
+============================================================ */
+:root {
+  --font-sans: "Georama", system-ui, sans-serif;
+  --font-mono: "Roboto Mono", monospace;
+
+  /* mac defaults */
+  --mac-wallpaper: url("/images/wallpaper-2.png");
+  --linux-wallpaper: url("/images/wallpaper-3.png");
+
+  --accent: #0a84ff;
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+
+  --win-bg: #ffffff;
+  --win-bar: rgba(246, 246, 248, 0.92);
+  --win-border: rgba(0, 0, 0, 0.08);
+  --win-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.35), 0 18px 36px -18px rgba(0, 0, 0, 0.3);
+  --win-text: #1d1d1f;
+  --win-muted: #6e6e73;
+  --win-surface: #ffffff;
+  --win-surface-alt: #f5f5f7;
+  --win-hover: rgba(0, 0, 0, 0.05);
+}
+
+[data-os="linux"] {
+  --font-sans: "Ubuntu", system-ui, sans-serif;
+  --accent: #e95420;
+  --text-primary: #f2f2f2;
+  --text-secondary: #b9b9b9;
+
+  --win-bg: #242424;
+  --win-bar: #2e2e2e;
+  --win-border: rgba(255, 255, 255, 0.12);
+  --win-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.75), 0 18px 36px -18px rgba(0, 0, 0, 0.65);
+  --win-text: #f2f2f2;
+  --win-muted: #a9a9a9;
+  --win-surface: #242424;
+  --win-surface-alt: #333333;
+  --win-hover: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100dvw;
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+}
+
+body {
+  background-image: var(--mac-wallpaper);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: background-image 0.4s ease;
+}
+
+[data-os="linux"] body {
+  background-image: var(--linux-wallpaper);
+}
+
+/* ============================================================
+   Desktop shell
+============================================================ */
+.desktop {
+  position: relative;
+  width: 100dvw;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* ============================================================
+   macOS top Navbar
+============================================================ */
+nav.dock-navbar,
+.desktop > nav {
+  position: relative;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 1.25rem;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  user-select: none;
+}
+
+[data-os="linux"] .desktop > nav {
+  display: none;
+}
+
+.desktop > nav > div {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.desktop > nav img {
+  height: 1.1rem;
+  width: auto;
+}
+
+.desktop > nav .font-bold {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.desktop > nav ul {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.desktop > nav ul p,
+.mac-navbar__link {
+  font-size: 0.8rem;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  padding: 0;
+  transition: opacity 0.15s ease;
+}
+
+.desktop > nav ul p:hover,
+.mac-navbar__link:hover {
+  opacity: 0.6;
+}
+
+.desktop > nav ul li img {
+  width: 1rem;
+  height: 1rem;
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+.desktop > nav span {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* ============================================================
+   Welcome greeting
+============================================================ */
+#welcome {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+  padding: 0 2rem;
+}
+
+.welcome__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  max-width: 640px;
+}
+
+.welcome__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+[data-os="mac"] .welcome__eyebrow {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.welcome__title {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
+}
+
+[data-os="linux"] .welcome__title {
+  color: #fff;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.8);
+}
+
+[data-os="mac"] .welcome__title {
+  color: rgba(255, 255, 255, 0.96);
+}
+
+.welcome__subtitle {
+  font-size: 0.95rem;
+  max-width: 460px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
+}
+
+.welcome__hint {
+  font-size: 0.8rem;
+  font-family: var(--font-mono);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.welcome__small-screen {
+  display: none;
+}
+
+/* ============================================================
+   Draggable Window chrome
+============================================================ */
+.os-window {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(720px, 92vw);
+  max-height: 80vh;
+  background: var(--win-bg);
+  border: 1px solid var(--win-border);
+  border-radius: 12px;
+  box-shadow: var(--win-shadow);
+  overflow: hidden;
+  color: var(--win-text);
+  will-change: transform;
+}
+
+.os-window--wide {
+  width: min(820px, 94vw);
+}
+
+.os-window--terminal {
+  width: min(560px, 92vw);
+}
+
+.os-window--resume {
+  width: min(760px, 94vw);
+}
+
+.os-window--txt {
+  width: min(520px, 90vw);
+}
+
+.os-window--img {
+  width: min(680px, 92vw);
+}
+
+.os-window__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  background: var(--win-bar);
+  border-bottom: 1px solid var(--win-border);
+  cursor: grab;
+  user-select: none;
+}
+
+.os-window__bar:active {
+  cursor: grabbing;
+}
+
+.os-window__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 60px;
+}
+
+.os-dot {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  border: none;
+}
+
+.os-dot--close {
+  background: #ff5f57;
+  cursor: pointer;
+}
+
+.os-dot--min {
+  background: #febc2e;
+  cursor: pointer;
+}
+
+.os-dot--max {
+  background: #28c840;
+  cursor: pointer;
+}
+
+.os-window__controls--linux {
+  justify-content: flex-end;
+}
+
+.ub-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  border: none;
+  font-size: 0.78rem;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--win-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ub-btn--close {
+  background: rgba(233, 84, 32, 0.85);
+  color: #fff;
+}
+
+.ub-btn--close:hover {
+  background: #e95420;
+  color: #fff;
+}
+
+.ub-btn--min:hover,
+.ub-btn--max:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--win-text);
+}
+
+.os-window__title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--win-muted);
+}
+
+.os-window__title img {
+  width: 1rem;
+  height: 1rem;
+  object-fit: contain;
+}
+
+.os-window__spacer {
+  flex: 1;
+}
+
+.os-window__body {
+  flex: 1;
+  overflow: auto;
+  background: var(--win-surface);
+}
+
+/* ============================================================
+   Finder
+============================================================ */
+.finder {
+  display: flex;
+  min-height: 360px;
+  height: 100%;
+}
+
+.finder__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.finder__header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 1rem;
+  border-bottom: 1px solid var(--win-border);
+  background: var(--win-surface-alt);
+}
+
+.finder__back {
+  background: var(--win-hover);
+  border: 1px solid var(--win-border);
+  color: var(--win-text);
+  border-radius: 6px;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.finder__back:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.finder__crumb {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--win-muted);
+}
+
+.finder__sidebar {
+  width: 190px;
+  flex: none;
+  padding: 1rem 0.85rem;
+  background: var(--win-surface-alt);
+  border-right: 1px solid var(--win-border);
+}
+
+.finder__sidebar h3 {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--win-muted);
+  margin: 0 0 0.5rem 0.4rem;
+}
+
+.finder__sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.finder__sidebar li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 7px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.finder__sidebar li img {
+  width: 1rem;
+  height: 1rem;
+  object-fit: contain;
+}
+
+.finder__sidebar li.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.finder__sidebar li.active img {
+  filter: brightness(0) invert(1);
+}
+
+.finder__sidebar li.not-active:hover {
+  background: var(--win-hover);
+}
+
+.finder__content {
+  flex: 1;
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  align-content: start;
+  gap: 1.25rem;
+}
+
+.finder__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.4rem;
+  border-radius: 8px;
+  color: var(--win-text);
+  transition: background 0.15s ease;
+}
+
+.finder__item:hover {
+  background: var(--win-hover);
+}
+
+.finder__icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.finder__item span {
+  font-size: 0.74rem;
+  text-align: center;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+/* ============================================================
+   Safari / Articles
+============================================================ */
+.safari {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.safari__toolbar {
+  padding: 0.6rem 0.85rem;
+  background: var(--win-surface-alt);
+  border-bottom: 1px solid var(--win-border);
+}
+
+.safari__search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  background: var(--win-bg);
+  border: 1px solid var(--win-border);
+  font-size: 0.78rem;
+  color: var(--win-muted);
+}
+
+.safari__search img {
+  width: 0.85rem;
+  height: 0.85rem;
+  opacity: 0.6;
+}
+
+.safari__blog {
+  padding: 1.5rem;
+  overflow: auto;
+}
+
+.safari__blog h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 1.25rem;
+  color: var(--accent);
+}
+
+.safari__post {
+  display: flex;
+  gap: 1rem;
+  padding: 0.75rem;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--win-text);
+  transition: background 0.15s ease;
+}
+
+.safari__post:hover {
+  background: var(--win-hover);
+}
+
+.safari__post-img {
+  width: 120px;
+  height: 78px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex: none;
+}
+
+.safari__post-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.safari__post-content p {
+  font-size: 0.7rem;
+  color: var(--win-muted);
+  margin: 0;
+}
+
+.safari__post-content h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.safari__post-content span {
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+/* ============================================================
+   Photos / Gallery
+============================================================ */
+.photos {
+  display: flex;
+  min-height: 380px;
+  height: 100%;
+}
+
+.photos__sidebar {
+  width: 160px;
+  flex: none;
+  padding: 1rem 0.85rem;
+  background: var(--win-surface-alt);
+  border-right: 1px solid var(--win-border);
+}
+
+.photos__sidebar h2 {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--win-muted);
+  margin: 0 0 0.5rem 0.4rem;
+}
+
+.photos__sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.photos__sidebar li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 7px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.photos__sidebar li:first-child {
+  background: var(--accent);
+  color: #fff;
+}
+
+.photos__sidebar li img {
+  width: 1rem;
+  height: 1rem;
+}
+
+.photos__gallery {
+  flex: 1;
+  padding: 1rem;
+  overflow: auto;
+}
+
+.photos__gallery ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 60px);
+  gap: 0.5rem;
+}
+
+.photos__gallery li img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.photos__gallery li:first-child {
+  grid-area: 1 / 1 / 4 / 4;
+}
+
+.photos__gallery li:nth-child(2) {
+  grid-area: 1 / 4 / 4 / 6;
+}
+
+.photos__gallery li:nth-child(3) {
+  grid-area: 4 / 3 / 6 / 6;
+}
+
+.photos__gallery li:last-child {
+  grid-area: 4 / 1 / 6 / 3;
+}
+
+/* ============================================================
+   Terminal / Skills
+============================================================ */
+.terminal {
+  font-family: var(--font-mono);
+  padding: 1.1rem 1.25rem;
+  font-size: 0.82rem;
+  min-height: 340px;
+}
+
+[data-os="mac"] .terminal {
+  background: #1c1c1e;
+  color: #e6e6e6;
+}
+
+[data-os="linux"] .terminal {
+  background: #300a24;
+  color: #f2ede8;
+}
+
+.terminal__prompt {
+  display: flex;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.terminal__user {
+  color: #27c93f;
+}
+
+.terminal__path {
+  color: #38bdf8;
+}
+
+.terminal__cmd {
+  color: inherit;
+}
+
+.terminal__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.terminal__group {
+  border-left: 2px solid rgba(39, 201, 63, 0.4);
+  padding-left: 0.75rem;
+}
+
+.terminal__label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.terminal__check {
+  color: #27c93f;
+}
+
+.terminal__label h3 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin: 0;
+  color: #27c93f;
+}
+
+.terminal__items {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0 0 0 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.terminal__items li {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 5px;
+  padding: 0.12rem 0.5rem;
+  font-size: 0.74rem;
+}
+
+.terminal__foot {
+  margin-top: 1.1rem;
+  padding-top: 0.8rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.15);
+  color: #27c93f;
+  font-size: 0.75rem;
+}
+
+.terminal__foot p {
+  margin: 0;
+}
+
+.terminal__history {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.terminal__entry .terminal__prompt {
+  margin-bottom: 0.25rem;
+}
+
+.terminal__output {
+  margin: 0;
+  padding-left: 0.75rem;
+  border-left: 2px solid rgba(255, 255, 255, 0.16);
+  font-family: inherit;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.terminal__input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+}
+
+.terminal__input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.8rem;
+}
+
+.terminal__input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* ============================================================
+   Contact
+============================================================ */
+.contact {
+  padding: 1.5rem;
+}
+
+.contact h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+}
+
+.contact__lead {
+  font-size: 0.85rem;
+  color: var(--win-muted);
+  margin: 0 0 1.25rem;
+}
+
+.contact ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.contact li {
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact li:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.4);
+}
+
+.contact li a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  text-decoration: none;
+}
+
+.contact li img {
+  width: 1.3rem;
+  height: 1.3rem;
+  filter: brightness(0) invert(1);
+}
+
+.contact li p {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* ============================================================
+   Resume
+============================================================ */
+.resume {
+  height: 70vh;
+  background: var(--win-surface-alt);
+}
+
+.resume__viewer {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.resume__fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 2rem;
+  text-align: center;
+}
+
+.resume__fallback img {
+  width: 64px;
+  height: 64px;
+}
+
+.resume__fallback a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ============================================================
+   TxtFile / ImgFile
+============================================================ */
+.txtfile {
+  padding: 1.4rem 1.6rem;
+}
+
+.txtfile__subtitle {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+}
+
+.txtfile__banner {
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.txtfile__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.txtfile__text p {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  margin: 0;
+  color: var(--win-text);
+}
+
+.imgfile {
+  padding: 0.75rem;
+  background: var(--win-surface-alt);
+}
+
+.imgfile__preview {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.imgfile__empty {
+  padding: 2rem;
+  text-align: center;
+  color: var(--win-muted);
+}
+
+/* ============================================================
+   macOS Dock
+============================================================ */
+#dock {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  user-select: none;
+}
+
+.dock-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.45rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.45);
+}
+
+.dock-icon {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dock-icon__btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease;
+}
+
+.dock-icon__btn:hover {
+  transform: translateY(-8px) scale(1.15);
+}
+
+.dock-icon__btn img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  display: block;
+}
+
+.dock-tooltip {
+  position: absolute;
+  bottom: 115%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.18rem 0.5rem;
+  border-radius: 6px;
+  background: rgba(30, 30, 32, 0.92);
+  color: #fff;
+  font-size: 0.68rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.dock-icon__btn:hover .dock-tooltip {
+  opacity: 1;
+}
+
+.dock-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  margin-top: 2px;
+  background: transparent;
+}
+
+.dock-dot--on {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================================
+   macOS desktop icons
+============================================================ */
+#home.desktop-icons {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 5;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  user-select: none;
+}
+
+.desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 8px;
+}
+
+.desktop-icon:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.desktop-icon img {
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+}
+
+.desktop-icon p {
+  font-size: 0.72rem;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  padding: 0 0.25rem;
+  border-radius: 4px;
+  margin: 0;
+}
+
+.desktop-icon:hover p {
+  background: var(--accent);
+}
+
+/* ============================================================
+   Ubuntu top bar (matches Container.png)
+============================================================ */
+.ubuntu-topbar {
+  position: relative;
+  z-index: 45;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 30px;
+  padding: 0 0.85rem;
+  background: #130b14;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: #f2ede8;
+  font-size: 0.76rem;
+  font-weight: 500;
+  user-select: none;
+}
+
+.ubuntu-topbar__left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ubuntu-topbar__activities {
+  font-weight: 700;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ubuntu-topbar__activities:hover,
+.ubuntu-topbar__activities--active {
+  background: rgba(233, 84, 32, 0.25);
+  color: #fff;
+}
+
+.ubuntu-topbar__center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.ubuntu-topbar__brand {
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+  color: #f5f0eb;
+}
+
+.ubuntu-topbar__sep {
+  opacity: 0.4;
+}
+
+.ubuntu-topbar__datetime {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: rgba(245, 240, 235, 0.82);
+}
+
+.ubuntu-topbar__right {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.55rem;
+}
+
+.ubuntu-topbar__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0.2rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.ubuntu-topbar__icon-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.ubuntu-topbar__icon {
+  width: 0.85rem;
+  height: 0.85rem;
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
+}
+
+.ubuntu-topbar__system-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0.15rem 0.4rem;
+  border-radius: 999px;
+  transition: background 0.15s ease;
+}
+
+.ubuntu-topbar__system-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.ubuntu-topbar__power {
+  font-size: 0.82rem;
+  line-height: 1;
+}
+
+.ubuntu-quick-settings {
+  position: absolute;
+  top: 34px;
+  right: 0.6rem;
+  width: 248px;
+  padding: 0.75rem;
+  border-radius: 14px;
+  background: rgba(36, 36, 36, 0.96);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  z-index: 70;
+}
+
+.ubuntu-quick-settings__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #e6e1dc;
+}
+
+.ubuntu-quick-settings__pill {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.ubuntu-quick-settings__pill:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.ubuntu-quick-settings__meta {
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.55);
+  text-align: center;
+}
+
+/* ============================================================
+   Ubuntu left dock (full-height GNOME sidebar)
+============================================================ */
+.ubuntu-dock {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  bottom: 0;
+  width: 60px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0 0.75rem;
+  background: rgba(22, 12, 24, 0.78);
+  backdrop-filter: blur(18px);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  user-select: none;
+}
+
+.ubuntu-dock__apps {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.ubuntu-dock__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.ubuntu-dock__item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.06);
+}
+
+.ubuntu-dock__item img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+}
+
+.ubuntu-dock__item--running {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.ubuntu-dock__item--active {
+  background: rgba(233, 84, 32, 0.22);
+}
+
+.ubuntu-dock__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+
+.ubuntu-dock__badge--purple {
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  box-shadow: 0 4px 10px rgba(109, 40, 217, 0.4);
+}
+
+.ubuntu-dock__badge--purple img {
+  width: 18px;
+  height: 18px;
+  filter: brightness(0) invert(1);
+}
+
+.ubuntu-dock__item--running::after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 20px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(233, 84, 32, 0.65);
+}
+
+.ubuntu-dock__tooltip {
+  position: absolute;
+  left: 120%;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(30, 20, 15, 0.95);
+  color: #fff;
+  font-size: 0.68rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.ubuntu-dock__item:hover .ubuntu-dock__tooltip {
+  opacity: 1;
+}
+
+/* ============================================================
+   OS switcher widget
+============================================================ */
+.os-switcher {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 60;
+}
+
+.os-switcher__track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 128px;
+  height: 40px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(200, 200, 205, 0.5);
+  backdrop-filter: blur(14px);
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.os-switcher__track--linux {
+  background: rgba(60, 40, 30, 0.7);
+  border-color: rgba(233, 84, 32, 0.5);
+}
+
+.os-switcher__knob {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+}
+
+.os-switcher__track--linux .os-switcher__knob {
+  transform: translateX(88px);
+  background: #1c0f08;
+}
+
+.os-switcher__label {
+  position: absolute;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #3a3a3c;
+  pointer-events: none;
+}
+
+.os-switcher__track--linux .os-switcher__label {
+  color: #f2ede8;
+}
+
+.os-switcher__label--left {
+  left: 42px;
+}
+
+.os-switcher__label--right {
+  right: 12px;
+}
+
+.os-switcher__track--linux .os-switcher__label--left {
+  opacity: 0.4;
+}
+
+/* ============================================================
+   mac Navbar clock
+============================================================ */
+.mac-navbar__clock {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* ============================================================
+   Theme toggle (icon-only pill, zero text)
+============================================================ */
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 44px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: rgba(255, 255, 255, 0.65);
+  color: #3a3a3c;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.theme-toggle--linux {
+  background: #e95420;
+  border-color: rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.theme-toggle__slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.theme-toggle__knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #1d1d1f;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+}
+
+.theme-toggle--linux .theme-toggle__knob {
+  background: #1a121b;
+  color: #ffffff;
+}
+
+/* ============================================================
+   Window maximized + GSAP positioning base
+============================================================ */
+.os-window {
+  top: 0;
+  left: 0;
+}
+
+.os-window--maximized {
+  left: 0 !important;
+  top: 0 !important;
+  transform: none !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+  border-radius: 0 !important;
+}
+
+/* ============================================================
+   Ubuntu top bar indicators
+============================================================ */
+.ubuntu-topbar__app {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ubuntu-topbar__app img {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.ubuntu-topbar__indicators {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ubuntu-topbar__volume,
+.ubuntu-topbar__battery {
+  font-size: 0.7rem;
+  opacity: 0.85;
+}
+
+/* ============================================================
+   Ubuntu dock — separators + show-apps grid
+============================================================ */
+.ubuntu-dock__sep {
+  width: 60%;
+  height: 1px;
+  align-self: center;
+  background: rgba(255, 255, 255, 0.14);
+  margin: 0.15rem 0;
+}
+
+.ubuntu-dock__showapps .ubuntu-dock__grid-icon {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+}
+
+.ubuntu-dock__grid-icon span {
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.ubuntu-dock__showapps:hover .ubuntu-dock__grid-icon span {
+  background: var(--accent);
+}
+
+/* ============================================================
+   Ubuntu "Show Applications" full-screen grid
+============================================================ */
+.ubuntu-appgrid {
+  position: absolute;
+  inset: 30px 0 0 0;
+  z-index: 55;
+  background: rgba(20, 12, 8, 0.84);
+  backdrop-filter: blur(28px) saturate(140%);
+  display: flex;
+  justify-content: center;
+  padding-top: 3vh;
+}
+
+.ubuntu-appgrid__panel {
+  width: min(900px, 92vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.ubuntu-appgrid__search {
+  width: min(420px, 60vw);
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f2ede8;
+  font-family: var(--font-sans);
+  text-align: center;
+  outline: none;
+}
+
+.ubuntu-appgrid__search::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.ubuntu-appgrid__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.75rem 3rem;
+  justify-items: center;
+}
+
+.ubuntu-appgrid__app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  width: 96px;
+  background: transparent;
+  border: none;
+  color: #f2ede8;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 12px;
+  transition: background 0.15s ease;
+}
+
+.ubuntu-appgrid__app:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ubuntu-appgrid__app img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.ubuntu-appgrid__app span {
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+/* ============================================================
+   Ubuntu Welcome window (matches Container.png)
+============================================================ */
+#welcome.welcome--linux {
+  top: 52%;
+  left: calc(60px + (100vw - 60px) * 0.43);
+  transform: translate(-50%, -50%);
+  width: min(760px, calc(100vw - 120px));
+  padding: 0;
+  text-align: left;
+  pointer-events: auto;
+  user-select: text;
+}
+
+.ubuntu-welcome-win {
+  background: rgba(34, 32, 36, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.78);
+  overflow: hidden;
+  color: #f2ede8;
+}
+
+.ubuntu-welcome-win__bar {
+  background: #2b292d;
+  cursor: default;
+}
+
+.ubuntu-welcome-win__body {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 1.5rem;
+  padding: 2rem 2rem 1.75rem;
+  align-items: center;
+}
+
+.ubuntu-bootlog {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ubuntu-bootlog p {
+  margin: 0;
+}
+
+.ubuntu-bootlog__ok {
+  color: #4ade80;
+  font-weight: 700;
+}
+
+.ubuntu-bootlog__wait {
+  color: #fb923c;
+  font-weight: 700;
+}
+
+.ubuntu-welcome-win__title {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0 0 0.85rem;
+  color: #ffffff;
+}
+
+.ubuntu-welcome-win__lead {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 0 1.25rem;
+}
+
+.ubuntu-welcome-win__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.ubuntu-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.ubuntu-btn:hover {
+  transform: translateY(-1px);
+}
+
+.ubuntu-btn--primary {
+  background: #e95420;
+  color: #fff;
+}
+
+.ubuntu-btn--primary:hover {
+  background: #f06433;
+}
+
+.ubuntu-btn--ghost {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f2ede8;
+}
+
+.ubuntu-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.ubuntu-status-card {
+  background: rgba(20, 18, 22, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.ubuntu-status-card__head {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.5);
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ubuntu-status-card__row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.ubuntu-status-card__label {
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.ubuntu-status-card__row strong {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #f5f0eb;
+}
+
+.ubuntu-status-card__val-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ubuntu-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(233, 84, 32, 0.22);
+  color: #ff8c61;
+  border: 1px solid rgba(233, 84, 32, 0.45);
+}
+
+.ubuntu-welcome-win__foot {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ============================================================
+   Ubuntu Nautilus list view & desktop icons
+============================================================ */
+.nautilus-list {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 1rem;
+  gap: 0.3rem;
+}
+
+.nautilus-list__head {
+  display: grid;
+  grid-template-columns: 1fr 80px 80px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--win-muted);
+  border-bottom: 1px solid var(--win-border);
+}
+
+.nautilus-list__row {
+  display: grid;
+  grid-template-columns: 1fr 80px 80px;
+  align-items: center;
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--win-text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.nautilus-list__row:hover {
+  background: rgba(233, 84, 32, 0.14);
+}
+
+.nautilus-list__name {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.nautilus-list__name img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.nautilus-list__type {
+  font-size: 0.72rem;
+  color: var(--win-muted);
+}
+
+.nautilus-list__badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.nautilus-list__foot {
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--win-border);
+  font-size: 0.7rem;
+  color: var(--win-muted);
+}
+
+[data-os="linux"] #home.desktop-icons {
+  top: 4.5rem;
+  right: 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 1.25rem;
+}
+
+[data-os="linux"] .finder__sidebar li.active {
+  background: rgba(233, 84, 32, 0.2);
+  color: #fff;
+}
+
+/* ============================================================
+   macOS Navbar Popovers & Spotlight Search
+============================================================ */
+.mac-navbar__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0.22rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.mac-navbar__icon-btn:hover,
+.mac-navbar__icon-btn--active {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.mac-popover {
+  position: absolute;
+  top: 38px;
+  z-index: 70;
+  width: 256px;
+  padding: 0.85rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.28);
+  color: #1d1d1f;
+}
+
+.mac-popover--wifi {
+  right: 120px;
+}
+
+.mac-popover--user {
+  right: 68px;
+  width: 276px;
+}
+
+.mac-popover__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+  font-size: 0.82rem;
+}
+
+.mac-popover__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.45rem 0.55rem;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.mac-popover__status {
+  font-size: 0.7rem;
+  color: #0a84ff;
+}
+
+.mac-popover__meta {
+  margin-top: 0.5rem;
+  font-size: 0.7rem;
+  color: #6e6e73;
+}
+
+.mac-switch {
+  position: relative;
+  width: 34px;
+  height: 18px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  padding: 2px;
+  transition: background 0.2s ease;
+}
+
+.mac-switch--on {
+  background: #0a84ff;
+}
+
+.mac-switch span {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s ease;
+}
+
+.mac-switch--on span {
+  transform: translateX(16px);
+}
+
+.mac-user__head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.65rem;
+}
+
+.mac-user__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.mac-user__head strong {
+  display: block;
+  font-size: 0.86rem;
+}
+
+.mac-user__head p {
+  margin: 0;
+  font-size: 0.72rem;
+  color: #6e6e73;
+}
+
+.mac-user__bio {
+  margin: 0 0 0.75rem;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: #3a3a3c;
+}
+
+.mac-user__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.mac-user__actions button {
+  flex: 1;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mac-user__actions button.primary {
+  background: #0a84ff;
+  border-color: #0a84ff;
+  color: #fff;
+}
+
+.mac-spotlight-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 65;
+  background: rgba(0, 0, 0, 0.16);
+  display: flex;
+  justify-content: center;
+  padding-top: 14vh;
+}
+
+.mac-spotlight {
+  width: min(520px, 90vw);
+  height: fit-content;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 28px 60px -12px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.mac-spotlight__input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.mac-spotlight__input-wrap img {
+  width: 1rem;
+  height: 1rem;
+  opacity: 0.6;
+}
+
+.mac-spotlight__input-wrap input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 0.92rem;
+  color: #1d1d1f;
+  font-family: inherit;
+}
+
+.mac-spotlight__list {
+  list-style: none;
+  margin: 0;
+  padding: 0.45rem;
+}
+
+.mac-spotlight__list button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #1d1d1f;
+  text-align: left;
+  font-family: inherit;
+}
+
+.mac-spotlight__list button:hover {
+  background: #0a84ff;
+  color: #fff;
+}
+
+.mac-spotlight__list button:hover small {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.mac-spotlight__list img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.mac-spotlight__list span {
+  flex: 1;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.mac-spotlight__list small {
+  font-size: 0.7rem;
+  color: #6e6e73;
+}
+
+.mac-spotlight__empty {
+  padding: 0.85rem;
+  text-align: center;
+  font-size: 0.78rem;
+  color: #6e6e73;
+}
+
+/* ============================================================
+   macOS Default Welcome Window
+============================================================ */
+#welcome.welcome--mac {
+  top: 49%;
+  left: 48%;
+  transform: translate(-50%, -50%);
+  width: min(720px, calc(100vw - 140px));
+  padding: 0;
+  text-align: left;
+  pointer-events: auto;
+  user-select: text;
+}
+
+.mac-welcome-win {
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 16px;
+  box-shadow: 0 30px 64px -16px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+  color: #1d1d1f;
+}
+
+.mac-welcome-win__bar {
+  background: rgba(255, 255, 255, 0.48);
+  cursor: default;
+}
+
+.mac-welcome-win__loc {
+  font-size: 0.7rem;
+  color: #6e6e73;
+}
+
+.mac-welcome-win__body {
+  padding: 1.85rem 2rem 1.5rem;
+}
+
+.mac-welcome-win__eyebrow {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #0a84ff;
+  margin-bottom: 0.4rem;
+}
+
+.mac-welcome-win__title {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0 0 0.7rem;
+  color: #1d1d1f;
+}
+
+.mac-welcome-win__lead {
+  max-width: 480px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #48484a;
+  margin: 0 0 1.15rem;
+}
+
+.mac-welcome-win__actions {
+  display: flex;
+  gap: 0.65rem;
+  margin-bottom: 1.45rem;
+}
+
+.mac-btn {
+  padding: 0.5rem 1.05rem;
+  border-radius: 9px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.mac-btn:hover {
+  transform: translateY(-1px);
+}
+
+.mac-btn--primary {
+  background: #0a84ff;
+  color: #fff;
+}
+
+.mac-btn--ghost {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #1d1d1f;
+}
+
+.mac-welcome-win__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.mac-welcome-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.mac-welcome-card:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.mac-welcome-card img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  margin-bottom: 0.2rem;
+}
+
+.mac-welcome-card strong {
+  font-size: 0.8rem;
+  color: #1d1d1f;
+}
+
+.mac-welcome-card span {
+  font-size: 0.7rem;
+  color: #6e6e73;
+}
+
+.mac-welcome-win__foot {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 1.25rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  background: rgba(255, 255, 255, 0.4);
+  font-size: 0.7rem;
+  color: #6e6e73;
+}
+
+/* ============================================================
+   CMS Admin Dashboard (/admin)
+============================================================ */
+.cms-auth {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #141216;
+  color: #f2ede8;
+  padding: 1.5rem;
+}
+
+.cms-auth__card {
+  width: min(400px, 100%);
+  background: #1f1c22;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cms-auth__card h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.cms-auth__card p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #a9a9a9;
+}
+
+.cms-auth__card label,
+.cms-panel label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #b9b9b9;
+}
+
+.cms-auth__card input,
+.cms-panel input,
+.cms-panel textarea {
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #141216;
+  color: #f2ede8;
+  font-family: inherit;
+  font-size: 0.82rem;
+}
+
+.cms-auth__err {
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+  font-size: 0.78rem;
+}
+
+.cms-auth__actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.cms-shell {
+  min-height: 100dvh;
+  height: 100dvh;
+  overflow-y: auto;
+  background: #141216;
+  color: #f2ede8;
+  display: flex;
+  flex-direction: column;
+}
+
+.cms-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.5rem;
+  background: #1c191f;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cms-header__left,
+.cms-header__right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cms-pill {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(251, 146, 60, 0.18);
+  color: #fdba74;
+}
+
+.cms-pill--live {
+  background: rgba(74, 222, 128, 0.18);
+  color: #86efac;
+}
+
+.cms-toast {
+  font-size: 0.76rem;
+  color: #86efac;
+}
+
+.cms-banner {
+  padding: 0.7rem 1.5rem;
+  background: rgba(233, 84, 32, 0.14);
+  border-bottom: 1px solid rgba(233, 84, 32, 0.3);
+  font-size: 0.78rem;
+  color: #fed7aa;
+}
+
+.cms-layout {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.cms-nav {
+  width: 210px;
+  flex: none;
+  padding: 1rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.cms-nav__item {
+  text-align: left;
+  padding: 0.55rem 0.8rem;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #b9b9b9;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cms-nav__item--active {
+  background: #e95420;
+  color: #fff;
+}
+
+.cms-main {
+  flex: 1;
+  padding: 1.5rem 2rem;
+  overflow-y: auto;
+}
+
+.cms-panel {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cms-panel h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.cms-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.cms-full {
+  width: 100%;
+}
+
+.cms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.cms-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.cms-item input {
+  flex: 1;
+}
+
+.cms-card-edit {
+  padding: 0.9rem;
+  border-radius: 10px;
+  background: #1c191f;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cms-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.85rem;
+}
+
+.cms-gallery__item {
+  background: #1c191f;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cms-gallery__item img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.cms-btn {
+  padding: 0.48rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.cms-btn--primary {
+  background: #e95420;
+  color: #fff;
+}
+
+.cms-btn--ghost {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f2ede8;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.cms-btn--danger {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+}
+
+/* ============================================================
+   CMS — two-factor authentication (TOTP)
+============================================================ */
+.cms-mfa {
+  width: min(440px, 100%);
+}
+
+.cms-mfa h1 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.cms-mfa p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #b9b9b9;
+}
+
+.cms-mfa__qr-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 0.75rem;
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+.cms-mfa__qr {
+  width: 180px;
+  height: 180px;
+  display: block;
+}
+
+.cms-mfa__hint {
+  text-align: center;
+  color: #8f8f8f;
+  font-size: 0.8rem;
+}
+
+.cms-mfa__secret {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.76rem;
+}
+
+.cms-mfa__secret-label {
+  color: #a9a9a9;
+}
+
+.cms-mfa__secret code {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: #f2ede8;
+  word-break: break-all;
+}
+
+.cms-mfa__uri {
+  margin-top: 0.25rem;
+}
+
+.cms-mfa__uri summary {
+  cursor: pointer;
+  color: #fdba74;
+  font-size: 0.72rem;
+}
+
+.cms-mfa__uri code {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.68rem;
+  color: #a9a9a9;
+}
+
+.cms-mfa__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cms-mfa__form input,
+.cms-mfa input {
+  letter-spacing: 0.35em;
+  text-align: center;
+  font-size: 1.25rem;
+  font-family: var(--font-mono);
+}
+
+.cms-mfa__spinner {
+  width: 34px;
+  height: 34px;
+  margin: 0.5rem auto 0;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  border-top-color: #e95420;
+  animation: cms-spin 0.8s linear infinite;
+}
+
+@keyframes cms-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================================
+   Responsive / Mobile OS Experience (Mac & Ubuntu)
+   ============================================================ */
+
+/* --- Shared touch-friendly defaults --- */
+
+/* kill double-tap zoom delays and text-size auto-inflate on mobile */
+@media (max-width: 768px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* prevent iOS from zooming when focusing inputs (needs >= 16px) */
+  input,
+  textarea,
+  select {
+    font-size: max(16px, 1em);
+  }
+
+  button,
+  .mac-navbar__link,
+  .dock-icon__btn,
+  .ubuntu-dock__item,
+  .finder__item,
+  .finder__sidebar li,
+  .photos__sidebar li,
+  a {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Touch / coarse-pointer devices: enlarge dots & neutralise sticky hover */
+@media (hover: none) and (pointer: coarse) {
+  .os-dot {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  /* no true hover on touch — avoid icons getting stuck enlarged after a tap */
+  .dock-icon__btn:hover {
+    transform: none;
+  }
+
+  .ubuntu-dock__item:hover {
+    transform: none;
+  }
+
+  .contact li:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* ============================================================
+   Tablet tier (≤1024px): ease side panels & window sizing
+   ============================================================ */
+@media (max-width: 1024px) {
+  .finder__sidebar {
+    width: 160px;
+  }
+
+  .photos__sidebar {
+    width: 130px;
+  }
+
+  .photos__gallery ul {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  #welcome.welcome--mac {
+    width: min(680px, calc(100vw - 80px));
+  }
+
+  #welcome.welcome--linux {
+    width: min(680px, calc(100vw - 90px));
+  }
+}
+
+/* ============================================================
+   Phone tier (≤768px): full-screen windows & bottom docks
+   ============================================================ */
+@media (max-width: 768px) {
+  /* Full-bleed the shell so the wallpaper reads edge-to-edge */
+  .desktop {
+    height: 100dvh;
+  }
+
+  .mac-navbar ul:first-of-type,
+  .mac-navbar__clock,
+  .desktop-icons {
+    display: none;
+  }
+
+  /* macOS navbar: tighter, safe-area aware */
+  nav.dock-navbar,
+  .desktop > nav {
+    padding: calc(0.4rem + env(safe-area-inset-top)) 0.85rem 0.4rem;
+  }
+
+  .desktop > nav > div {
+    gap: 0.85rem;
+  }
+
+  .desktop > nav img {
+    height: 1rem;
+  }
+
+  /* --- Welcome windows --- */
+  #welcome.welcome--mac,
+  #welcome.welcome--linux {
+    top: calc(40px + env(safe-area-inset-top));
+    left: 0.65rem;
+    right: 0.65rem;
+    bottom: calc(80px + env(safe-area-inset-bottom));
+    width: auto;
+    transform: none;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mac-welcome-win__body,
+  .ubuntu-welcome-win__body {
+    grid-template-columns: 1fr;
+    padding: 1.25rem;
+  }
+
+  .mac-welcome-win__cards {
+    grid-template-columns: 1fr;
+  }
+
+  .mac-welcome-win__actions,
+  .ubuntu-welcome-win__actions {
+    flex-wrap: wrap;
+  }
+
+  /* --- macOS Dock --- */
+  #dock {
+    bottom: calc(0.5rem + env(safe-area-inset-bottom));
+    width: calc(100vw - 1rem);
+  }
+
+  .dock-container {
+    justify-content: space-around;
+    width: 100%;
+    padding: 0.45rem 0.4rem;
+  }
+
+  .dock-icon__btn img {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* tooltips are hover-only; hide them on touch */
+  .dock-tooltip {
+    display: none;
+  }
+
+  /* --- Ubuntu dock → bottom bar --- */
+  .ubuntu-dock {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: calc(58px + env(safe-area-inset-bottom));
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 0.75rem env(safe-area-inset-bottom);
+    border-right: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .ubuntu-dock__apps {
+    flex-direction: row;
+    gap: 0.35rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .ubuntu-dock__apps::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ubuntu-dock__item--running::after {
+    left: 50%;
+    top: auto;
+    bottom: -4px;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 3px;
+    border-radius: 3px;
+  }
+
+  .ubuntu-dock__tooltip {
+    display: none;
+  }
+
+  /* Ubuntu app grid reflow */
+  .ubuntu-appgrid__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem 1.5rem;
+  }
+
+  .ubuntu-appgrid__panel {
+    gap: 1.25rem;
+    padding: 0 1rem;
+  }
+
+  /* --- Full-screen windows --- */
+  .os-window {
+    left: 0 !important;
+    top: calc(34px + env(safe-area-inset-top)) !important;
+    transform: none !important;
+    width: 100vw !important;
+    height: calc(100dvh - 34px - 70px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    max-height: calc(100dvh - 34px - 70px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    border-radius: 12px 12px 0 0;
+  }
+
+  [data-os="linux"] .os-window {
+    top: calc(30px + env(safe-area-inset-top)) !important;
+    height: calc(100dvh - 30px - 58px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    max-height: calc(100dvh - 30px - 58px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+  }
+
+  /* maximize toggle is redundant when a window already fills the screen */
+  .os-window .os-dot--max,
+  .os-window .ub-btn--max {
+    display: none;
+  }
+
+  .os-window__bar {
+    padding: 0.6rem 0.85rem;
+    touch-action: none; /* stop the OS from scrolling while (but drag is disabled) */
+  }
+
+  .os-window__body {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* --- Finder --- */
+  .finder {
+    flex-direction: column;
+  }
+
+  .finder__sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--win-border);
+    padding: 0.5rem;
+  }
+
+  .finder__sidebar h3 {
+    margin-left: 0.25rem;
+  }
+
+  .finder__sidebar ul {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 0.25rem;
+    scrollbar-width: none;
+  }
+
+  .finder__sidebar ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  .finder__sidebar li {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .finder__content {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 0.9rem;
+    padding: 1rem;
+  }
+
+  /* --- Safari / Articles --- */
+  .safari__blog {
+    padding: 1rem;
+  }
+
+  .safari__post {
+    gap: 0.75rem;
+    padding: 0.6rem;
+  }
+
+  .safari__post-img {
+    width: 84px;
+    height: 60px;
+  }
+
+  /* --- Photos / Gallery --- */
+  .photos {
+    flex-direction: column;
+  }
+
+  .photos__sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--win-border);
+    padding: 0.5rem;
+  }
+
+  .photos__sidebar h2 {
+    margin-left: 0.25rem;
+  }
+
+  .photos__sidebar ul {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 0.25rem;
+    scrollbar-width: none;
+  }
+
+  .photos__sidebar ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  .photos__sidebar li {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .photos__gallery {
+    padding: 0.75rem;
+  }
+
+  .photos__gallery ul {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 80px);
+    gap: 0.4rem;
+  }
+
+  /* reset the tall desktop mosaic spans for the compact grid */
+  .photos__gallery li:first-child {
+    grid-area: 1 / 1 / 3 / 3;
+  }
+
+  .photos__gallery li:nth-child(2) {
+    grid-area: 1 / 3 / 2 / 4;
+  }
+
+  .photos__gallery li:nth-child(3) {
+    grid-area: 2 / 3 / 4 / 4;
+  }
+
+  .photos__gallery li:last-child {
+    grid-area: 3 / 1 / 4 / 3;
+  }
+
+  /* --- Terminal --- */
+  .terminal {
+    padding: 0.9rem;
+    font-size: 0.78rem;
+  }
+
+  /* --- Contact --- */
+  .contact {
+    padding: 1rem;
+  }
+
+  .contact ul {
+    grid-template-columns: 1fr;
+  }
+
+  .contact li a {
+    padding: 0.85rem;
+  }
+
+  /* --- Resume --- */
+  .resume {
+    height: calc(100dvh - 34px - 110px);
+  }
+
+  /* --- CMS admin --- */
+  .cms-layout {
+    flex-direction: column;
+  }
+
+  .cms-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .cms-nav {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    scrollbar-width: none;
+  }
+
+  .cms-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cms-nav__item {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .cms-main {
+    padding: 1rem;
+  }
+
+  .cms-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cms-gallery {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+}
+
+/* ============================================================
+   Small-phone tier (≤420px): compact chrome, denser docks
+   ============================================================ */
+@media (max-width: 420px) {
+  .desktop > nav > div {
+    gap: 0.55rem;
+  }
+
+  .dock-icon__btn img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .dock-container {
+    gap: 0.25rem;
+    padding: 0.4rem 0.35rem;
+  }
+
+  .ubuntu-dock__item img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .ubuntu-appgrid__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .finder__content {
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+  }
+
+  .mac-welcome-win__title,
+  .ubuntu-welcome-win__title {
+    font-size: 1.5rem;
+  }
+
+  .safari__post-img {
+    width: 68px;
+    height: 52px;
+  }
+}
+
+/* Landscape phones: keep docks usable without eating the whole screen */
+@media (max-width: 900px) and (max-height: 460px) and (orientation: landscape) {
+  #welcome.welcome--mac,
+  #welcome.welcome--linux {
+    top: calc(36px + env(safe-area-inset-top));
+    bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  .os-window {
+    top: calc(32px + env(safe-area-inset-top)) !important;
+    height: calc(100dvh - 32px - 54px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    max-height: calc(100dvh - 32px - 54px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+  }
+
+  .ubuntu-dock {
+    height: calc(48px + env(safe-area-inset-bottom));
+  }
+
+  .dock-icon__btn img {
+    width: 32px;
+    height: 32px;
+  }
+}
